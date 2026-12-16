@@ -1,0 +1,276 @@
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yangiliklar — Bosh sahifa</title>
+<style>
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #1a1d23;
+  --muted: #6b7280;
+  --line: #e3e6ea;
+  --brand: #0b5cff;
+  --brand-dark: #0a47c4;
+  --hot: #e5322d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --card: #171b22;
+    --text: #e9edf3;
+    --muted: #98a2b3;
+    --line: #2a303a;
+    --brand: #6c9bff;
+    --brand-dark: #8fb2ff;
+    --hot: #ff6b66;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.45;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--brand); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+
+/* Top bar */
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
+.topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
+.rates { display: flex; gap: 16px; flex-wrap: wrap; }
+.rates b { color: var(--text); }
+.user { display: flex; align-items: center; gap: 10px; }
+.user .who { color: var(--text); font-weight: 600; }
+.user button { font: inherit; padding: 4px 10px; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.user button:hover { border-color: var(--brand); color: var(--brand); }
+
+/* Header */
+header.main { background: var(--card); border-bottom: 1px solid var(--line); }
+header.main .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; gap: 16px; }
+.logo { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px; color: var(--brand); }
+.logo span { color: var(--text); }
+.search { display: flex; flex: 0 1 320px; }
+.search input { flex: 1; min-width: 0; padding: 9px 12px; font-size: 0.95rem; color: var(--text); background: transparent; border: 1px solid var(--line); border-right: 0; border-radius: 8px 0 0 8px; }
+.search input:focus { outline: 2px solid var(--brand); outline-offset: -1px; }
+.search button { padding: 0 14px; color: #fff; background: var(--brand); border: 0; border-radius: 0 8px 8px 0; cursor: pointer; font-weight: 600; }
+.search button:hover { background: var(--brand-dark); }
+
+nav.cats { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+nav.cats ul { list-style: none; margin: 0 auto; padding: 0 16px; max-width: 1160px; display: flex; gap: 4px; overflow-x: auto; }
+nav.cats a { display: block; padding: 12px 12px; font-weight: 600; font-size: 0.95rem; white-space: nowrap; border-bottom: 3px solid transparent; }
+nav.cats a.active, nav.cats a:hover { color: var(--brand); border-bottom-color: var(--brand); }
+
+/* Layout */
+.layout { display: grid; grid-template-columns: 1fr 320px; gap: 24px; padding-top: 24px; padding-bottom: 40px; }
+@media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--brand); margin-bottom: 4px; }
+.time { font-size: 0.8rem; color: var(--muted); }
+
+.thumb { border-radius: 10px; background: linear-gradient(135deg, var(--c1), var(--c2)); aspect-ratio: 16 / 9; }
+.t1 { --c1: #2b6cff; --c2: #7fb0ff; }
+.t2 { --c1: #0f9d78; --c2: #7be0c0; }
+.t3 { --c1: #e08a1e; --c2: #ffd28a; }
+.t4 { --c1: #8a4fe0; --c2: #cdb0ff; }
+.t5 { --c1: #d6405a; --c2: #ffadb9; }
+.t6 { --c1: #3a4a63; --c2: #9db0cf; }
+
+/* Hero */
+.hero { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.hero .thumb { border-radius: 0; aspect-ratio: 2 / 1; }
+.hero .body { padding: 18px 20px 22px; }
+.hero h1 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.2; }
+.hero p { margin: 0 0 8px; color: var(--muted); }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+@media (max-width: 700px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .grid3 { grid-template-columns: 1fr; } }
+.item h3 { margin: 8px 0 4px; font-size: 1.02rem; line-height: 1.3; }
+
+h2.sec { margin: 28px 0 12px; font-size: 1.25rem; padding-left: 10px; border-left: 4px solid var(--brand); }
+.list { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.row { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 14px; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row .thumb { aspect-ratio: 3 / 2; }
+.row h3 { margin: 0 0 4px; font-size: 1.05rem; line-height: 1.3; }
+.row p { margin: 0 0 4px; color: var(--muted); font-size: 0.92rem; }
+@media (max-width: 480px) { .row { grid-template-columns: 100px 1fr; } .row p { display: none; } }
+
+/* Sidebar */
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+.box h3 { margin: 0 0 10px; font-size: 1.05rem; }
+.latest { list-style: none; margin: 0; padding: 0; }
+.latest li { display: grid; grid-template-columns: 48px 1fr; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.93rem; }
+.latest li:last-child { border-bottom: 0; }
+.latest .time { color: var(--hot); font-weight: 700; }
+.popular { counter-reset: p; list-style: none; margin: 0; padding: 0; }
+.popular li { counter-increment: p; display: grid; grid-template-columns: 28px 1fr; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.93rem; }
+.popular li:last-child { border-bottom: 0; }
+.popular li::before { content: counter(p); font-weight: 800; font-size: 1.2rem; color: var(--brand); }
+
+footer { background: var(--card); border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+footer .wrap { padding-top: 20px; padding-bottom: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+</style>
+</head>
+<body>
+    {% if user %}
+
+<div class="topbar">
+<div class="wrap">
+  <div class="rates">
+    <span id="today"></span>
+    <span>USD <b>12 150</b></span>
+    <span>EUR <b>13 980</b></span>
+    <span>RUB <b>152</b></span>
+  </div>
+  <div class="user">
+    <span>Xush kelibsiz,</span>
+    <span class="who" id="who">mehmon</span>
+    <a href="{% url 'home' %}"> <button type="button" id="logout">Chiqish</button> </a>
+    <!-- <button type="button" id="logout">Chiqish</button> -->
+  </div>
+</div>
+</div>
+
+<header class="main">
+<div class="wrap">
+  <a class="logo" href="#">Yangi<span>liklar</span></a>
+  <form class="search" onsubmit="return false">
+    <input type="search" placeholder="Yangiliklar ichidan qidirish" aria-label="Qidirish">
+    <button type="submit">Qidirish</button>
+  </form>
+</div>
+</header>
+
+<nav class="cats" aria-label="Bo'limlar">
+<ul>
+  <li><a class="active" href="#">Bosh sahifa</a></li>
+  <li><a href="#">O'zbekiston</a></li>
+  <li><a href="#">Dunyo</a></li>
+  <li><a href="#">Iqtisodiyot</a></li>
+  <li><a href="#">Jamiyat</a></li>
+  <li><a href="#">Texnologiya</a></li>
+  <li><a href="#">Sport</a></li>
+  <li><a href="#">Madaniyat</a></li>
+  <li><a href="#">Sayohat</a></li>
+</ul>
+</nav>
+
+<div class="wrap layout">
+<main>
+  <article class="hero">
+    <div class="thumb t1"></div>
+    <div class="body">
+      <a class="tag" href="#">Iqtisodiyot</a>
+      <h1><a href="#">Mahalliy ishlab chiqarish hajmi yil davomida barqaror o'sish ko'rsatmoqda</a></h1>
+      <p>Tahlilchilarning fikricha, yangi korxonalar ochilishi va eksport yo'nalishlarining kengayishi o'sishning asosiy omillari bo'ldi.</p>
+      <span class="time">Bugun, 10:45</span>
+    </div>
+  </article>
+
+  <div class="grid3">
+    <article class="item">
+      <div class="thumb t2"></div>
+      <h3><a href="#">Yangi bog'lar va yashil hududlar soni ko'paytiriladi</a></h3>
+      <span class="time">Bugun, 09:30</span>
+    </article>
+    <article class="item">
+      <div class="thumb t3"></div>
+      <h3><a href="#">Qishki mavsumda sayohatchilar uchun qulay yo'nalishlar</a></h3>
+      <span class="time">Bugun, 08:15</span>
+    </article>
+    <article class="item">
+      <div class="thumb t4"></div>
+      <h3><a href="#">Maktab o'quvchilari uchun raqamli darsliklar tizimi kengaymoqda</a></h3>
+      <span class="time">Kecha, 21:40</span>
+    </article>
+  </div>
+
+  <h2 class="sec">So'nggi yangiliklar</h2>
+  <section class="list">
+    <article class="row">
+      <div class="thumb t5"></div>
+      <div>
+        <a class="tag" href="#">Sport</a>
+        <h3><a href="#">Milliy terma jamoa yangi mavsumga tayyorgarlikni boshladi</a></h3>
+        <p>Murabbiylar tarkibni yangilash va yosh futbolchilarga imkoniyat berish rejasini e'lon qildi.</p>
+        <span class="time">Bugun, 11:20</span>
+      </div>
+    </article>
+    <article class="row">
+      <div class="thumb t6"></div>
+      <div>
+        <a class="tag" href="#">Texnologiya</a>
+        <h3><a href="#">Sun'iy intellekt vositalari kundalik ishda qanday qo'llanilmoqda</a></h3>
+        <p>Mutaxassislar yangi vositalardan foydalanishda ehtiyot bo'lish va ma'lumotlarni tekshirish zarurligini ta'kidlamoqda.</p>
+        <span class="time">Bugun, 10:05</span>
+      </div>
+    </article>
+    <article class="row">
+      <div class="thumb t1"></div>
+      <div>
+        <a class="tag" href="#">Jamiyat</a>
+        <h3><a href="#">Shaharlarda jamoat transporti yo'nalishlari yangilanadi</a></h3>
+        <p>Yo'lovchilar uchun qulaylik yaratish maqsadida yangi avtobus yo'nalishlari bosqichma-bosqich ishga tushiriladi.</p>
+        <span class="time">Bugun, 09:10</span>
+      </div>
+    </article>
+    <article class="row">
+      <div class="thumb t3"></div>
+      <div>
+        <a class="tag" href="#">Madaniyat</a>
+        <h3><a href="#">Teatr va kino festivali dasturi e'lon qilindi</a></h3>
+        <p>Festival doirasida mahalliy va xorijiy rejissyorlarning yangi asarlari namoyish etiladi.</p>
+        <span class="time">Kecha, 19:30</span>
+      </div>
+    </article>
+  </section>
+</main>
+
+<aside>
+  <section class="box">
+    <h3>Oxirgi xabarlar</h3>
+    <ul class="latest">
+      <li><span class="time">11:42</span><a href="#">Ob-havo: hafta oxirida havo harorati pasayishi kutilmoqda</a></li>
+      <li><span class="time">11:10</span><a href="#">Universitetlarda qabul jarayoni bo'yicha yangi tartib muhokama qilindi</a></li>
+      <li><span class="time">10:30</span><a href="#">Eksport hajmi bo'yicha yillik hisobot e'lon qilindi</a></li>
+      <li><span class="time">09:55</span><a href="#">Poytaxtda yangi sport majmuasi foydalanishga topshirildi</a></li>
+      <li><span class="time">09:20</span><a href="#">Turizm mavsumi uchun yangi yo'nalishlar taklif etildi</a></li>
+    </ul>
+  </section>
+  <section class="box">
+    <h3>Ko'p o'qilganlar</h3>
+    <ol class="popular">
+      <li><a href="#">Qishda uy isitish xarajatlarini kamaytirishning oddiy yo'llari</a></li>
+      <li><a href="#">Kelasi yil uchun ish haqi va narxlar bo'yicha prognozlar</a></li>
+      <li><a href="#">Yangi smartfonlar: tanlashda nimalarga e'tibor berish kerak</a></li>
+      <li><a href="#">Eng ko'p tashrif buyuriladigan tarixiy shaharlar</a></li>
+    </ol>
+  </section>
+</aside>
+</div>
+
+<footer>
+<div class="wrap">
+  <span>© 2026 Yangiliklar. Namuna (demo) sahifa.</span>
+  <span>Biz haqimizda · Aloqa · Reklama</span>
+</div>
+</footer>
+
+
+
+{% elif error %}
+
+<h2>{{ error }}</h2>
+
+{% endif %}
+
+</body>
+</html>
